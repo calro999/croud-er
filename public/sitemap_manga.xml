@@ -5395,6 +5395,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/manga/b170akoko01823</loc>
+    <lastmod>2019-02-27T00:03:55.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/manga/b171bkocb00064</loc>
     <lastmod>2014-02-12T09:59:14.000Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -7623,6 +7629,12 @@
   <url>
     <loc>https://haitoku.pages.dev/manga/b417abevy04707</loc>
     <lastmod>2026-11-15T00:00:02.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://haitoku.pages.dev/manga/b417abevy04772</loc>
+    <lastmod>2026-12-01T00:00:04.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -22693,6 +22705,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/manga/s886atrlw04742</loc>
+    <lastmod>2026-12-01T00:00:04.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/manga/s886atrlw04745</loc>
     <lastmod>2026-11-26T00:00:04.000Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -22723,6 +22741,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/manga/s886atrlw04824</loc>
+    <lastmod>2026-12-01T00:00:02.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/manga/s947abztd00010</loc>
     <lastmod>2026-08-28T00:00:02.000Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -22731,6 +22755,12 @@
   <url>
     <loc>https://haitoku.pages.dev/manga/s977akicm00076</loc>
     <lastmod>2026-11-25T00:00:04.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://haitoku.pages.dev/manga/s977akicm00119</loc>
+    <lastmod>2026-12-01T00:00:02.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
