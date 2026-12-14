@@ -502,13 +502,13 @@
     <loc>https://haitoku.pages.dev/posts/1favr00008</loc>
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/1favr00009</loc>
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/1fcdss00117</loc>
@@ -2152,7 +2152,7 @@
     <loc>https://haitoku.pages.dev/posts/1start00604</loc>
     <lastmod>2026-09-15T00:00:53.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/1start00605</loc>
@@ -14638,7 +14638,7 @@
     <loc>https://haitoku.pages.dev/posts/gebb00059a</loc>
     <lastmod>2026-09-15T00:00:22.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/geki00011</loc>
@@ -15377,6 +15377,12 @@
     <lastmod>2026-07-12T00:00:45.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://haitoku.pages.dev/posts/h_1615beag00009</loc>
+    <lastmod>2026-12-14T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/h_1639aidfe00015</loc>
@@ -21256,7 +21262,7 @@
     <loc>https://haitoku.pages.dev/posts/mvbd00198</loc>
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/mvbd00201</loc>
@@ -21304,13 +21310,13 @@
     <loc>https://haitoku.pages.dev/posts/mvsd00700</loc>
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/mvsd00706</loc>
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/mybab00001</loc>
@@ -25756,7 +25762,7 @@
     <loc>https://haitoku.pages.dev/posts/sykh00200</loc>
     <lastmod>2026-11-14T00:00:29.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/sykh00205</loc>
@@ -26206,7 +26212,7 @@
     <loc>https://haitoku.pages.dev/posts/urvrsp00598</loc>
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/urvrsp00600</loc>
@@ -26302,7 +26308,7 @@
     <loc>https://haitoku.pages.dev/posts/urvrsp00638</loc>
     <lastmod>2026-11-14T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/urvrsp00646</loc>
@@ -26590,7 +26596,7 @@
     <loc>https://haitoku.pages.dev/posts/vrkm01942</loc>
     <lastmod>2026-11-14T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/vrkm01943</loc>
