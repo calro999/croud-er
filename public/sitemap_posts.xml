@@ -199,6 +199,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/posts/140c01592ai</loc>
+    <lastmod>2026-12-18T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/posts/140c02176ai</loc>
     <lastmod>2024-02-07T10:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
