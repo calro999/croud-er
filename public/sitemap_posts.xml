@@ -6325,6 +6325,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/posts/dass00977</loc>
+    <lastmod>2026-06-05T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/posts/dass00978</loc>
     <lastmod>2026-05-22T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -24883,6 +24889,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/posts/snos00486</loc>
+    <lastmod>2026-11-06T00:00:55.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/posts/snos00489</loc>
     <lastmod>2026-10-23T00:00:59.000Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -24891,6 +24903,12 @@
   <url>
     <loc>https://haitoku.pages.dev/posts/snos00511</loc>
     <lastmod>2026-11-20T00:00:59.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://haitoku.pages.dev/posts/snos00525</loc>
+    <lastmod>2026-12-18T00:00:59.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
