@@ -1141,6 +1141,12 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/manga/b073bktcm00917</loc>
+    <lastmod>2016-04-01T00:02:57.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/manga/b073bktcm01006</loc>
     <lastmod>2016-06-23T00:03:54.000Z</lastmod>
     <changefreq>monthly</changefreq>
@@ -12231,6 +12237,12 @@
   <url>
     <loc>https://haitoku.pages.dev/manga/bd_065115</loc>
     <lastmod>2026-12-20T00:00:27.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://haitoku.pages.dev/manga/bd_088668</loc>
+    <lastmod>2026-12-21T00:00:27.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -23678,6 +23690,12 @@
   </url>
   <url>
     <loc>https://haitoku.pages.dev/manga/s886atrlw05509</loc>
+    <lastmod>2026-12-21T00:00:04.000Z</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://haitoku.pages.dev/manga/s886atrlw05510</loc>
     <lastmod>2026-12-21T00:00:04.000Z</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
