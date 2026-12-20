@@ -16657,6 +16657,12 @@
     <priority>0.65</priority>
   </url>
   <url>
+    <loc>https://haitoku.pages.dev/posts/huntb00698</loc>
+    <lastmod>2023-09-22T10:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
     <loc>https://haitoku.pages.dev/posts/huntc00029</loc>
     <lastmod>2024-03-08T10:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
@@ -21651,6 +21657,12 @@
   <url>
     <loc>https://haitoku.pages.dev/posts/nima00045</loc>
     <lastmod>2025-01-03T10:00:46.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.65</priority>
+  </url>
+  <url>
+    <loc>https://haitoku.pages.dev/posts/nima00067</loc>
+    <lastmod>2025-12-12T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.65</priority>
   </url>
