@@ -183,7 +183,7 @@ export default function FanzaTvPlusPage() {
               <a
                 href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fmonthly%2Fpremium%2F&af_id=onchan555-003"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener"
                 className="w-full sm:w-auto px-8 py-4 text-sm md:text-base font-black text-white bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 rounded-xl shadow-lg shadow-rose-600/30 transition transform hover:-translate-y-0.5"
               >
                 👑 FANZA見放題ch 公式で今すぐ作品ラインナップを見る ›
@@ -384,7 +384,7 @@ export default function FanzaTvPlusPage() {
                           key={itemIdx}
                           href={item.url}
                           target="_blank"
-                          rel="noopener noreferrer"
+                          rel="sponsored noopener"
                           className="group bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:border-rose-300 transition-all flex flex-col"
                         >
                           <div className="aspect-[4/3] bg-slate-100 overflow-hidden relative">
@@ -566,7 +566,7 @@ export default function FanzaTvPlusPage() {
               <a
                 href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fmonthly%2Fpremium%2F&af_id=onchan555-003"
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="sponsored noopener"
                 className="w-full text-center px-8 py-4.5 text-base md:text-lg font-black text-white bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 rounded-2xl shadow-xl shadow-rose-600/30 transition transform hover:-translate-y-0.5"
               >
                 👑 FANZA見放題ch 公式で今すぐ15万本を体験する ›
@@ -584,7 +584,7 @@ export default function FanzaTvPlusPage() {
                 <a
                   href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fsale%2F&af_id=onchan555-003"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener"
                   className="flex-1 text-center text-xs font-bold text-amber-300 hover:text-amber-200 bg-white/10 hover:bg-white/20 border border-amber-400/30 px-4 py-3 rounded-xl transition"
                 >
                   🏷️ 100円〜お得セール会場を見る
@@ -592,7 +592,7 @@ export default function FanzaTvPlusPage() {
                 <a
                   href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Ffree%2F&af_id=onchan555-003"
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="sponsored noopener"
                   className="flex-1 text-center text-xs font-bold text-slate-300 hover:text-white bg-white/10 hover:bg-white/20 border border-white/20 px-4 py-3 rounded-xl transition"
                 >
                   🎁 無料動画コーナーを見る

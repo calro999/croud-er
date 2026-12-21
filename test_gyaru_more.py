@@ -1,7 +1,8 @@
+import os
 import requests
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
 
 cids = ["miab00504", "migd00762", "fstu00030", "savr01215", "h_1293mbg00002"]
 url = "https://api.dmm.com/affiliate/v3/ItemList"

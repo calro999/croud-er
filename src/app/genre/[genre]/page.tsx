@@ -5,6 +5,7 @@ import { censorText } from "@/lib/censor";
 import { getGenreSlug, getGenreNameBySlug, getActressSlug } from "@/lib/slugs";
 import UnlimitedPromotionBox from "@/app/components/UnlimitedPromotionBox";
 import { getAllSummaryPosts, PostSummary } from "@/lib/posts";
+import { getCardCtaLabel, isFeaturePost, isValidAffiliateUrl } from "@/lib/postUtils";
 
 type Post = PostSummary;
 
@@ -225,8 +226,8 @@ export default async function GenrePage({ params }: { params: Promise<{ genre: s
                       <Link href={`/manga/${m.id}`} className="flex-1 text-center text-[10px] font-bold text-purple-700 bg-purple-50 hover:bg-purple-100 py-1.5 rounded-lg transition border border-purple-200">
                         レビュー
                       </Link>
-                      <a href={m.tachiyomi_url || m.affiliate_url} target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-[10px] font-bold text-white bg-gradient-to-r from-purple-500 to-rose-500 hover:from-purple-400 hover:to-rose-400 py-1.5 rounded-lg shadow transition">
-                        試し読み
+                      <a href={m.affiliate_url} target="_blank" rel="sponsored noopener" className="flex-1 text-center text-[10px] font-bold text-white bg-gradient-to-r from-purple-500 to-rose-500 hover:from-purple-400 hover:to-rose-400 py-1.5 rounded-lg shadow transition">
+                        購入・詳細
                       </a>
                     </div>
                   </div>
@@ -261,8 +262,10 @@ export default async function GenrePage({ params }: { params: Promise<{ genre: s
                       <p className="text-xs text-slate-500">{(post.actresses || []).join("・") || "出演女優"}</p>
                     </div>
                     <div className="flex gap-2">
-                      <Link href={`/posts/${post.id}`} className="flex-1 text-center text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 py-2 rounded-lg transition">レビューを読む</Link>
-                      <a href={post.affiliate_url} target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 py-2 rounded-lg shadow transition">視聴する</a>
+                      <Link href={`/posts/${post.id}`} className="flex-1 text-center text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 py-2 rounded-lg transition">詳細を見る</Link>
+                      {!isFeaturePost(post) && isValidAffiliateUrl(post.affiliate_url) && (
+                        <a href={post.affiliate_url} target="_blank" rel="sponsored noopener" className="flex-1 text-center text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 py-2 rounded-lg shadow transition">{getCardCtaLabel(post)}</a>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -304,7 +307,7 @@ export default async function GenrePage({ params }: { params: Promise<{ genre: s
 
         <section className="text-center py-6">
           <a href={`https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F-%2F%3Fsearchstr%3D${encodeURIComponent(genreName)}%2F&af_id=onchan555-003`}
-            target="_blank" rel="noopener noreferrer"
+            target="_blank" rel="sponsored noopener"
             className="inline-block px-8 py-4 text-base font-extrabold text-white bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 hover:from-rose-400 hover:to-rose-500 rounded-xl shadow-md transition duration-200">
             🔥 {genreName} の作品をFANZAで全部見る
           </a>

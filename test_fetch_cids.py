@@ -1,7 +1,8 @@
+import os
 import requests
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
 
 def check_cids(label, cids):
     print(f"\n=== Testing {label} ===")

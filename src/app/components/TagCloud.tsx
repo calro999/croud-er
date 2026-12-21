@@ -2,35 +2,31 @@ import Link from "next/link";
 import { getActressSlug, getGenreSlug } from "@/lib/slugs";
 import { getAllSummaryPosts } from "@/lib/posts";
 
-export default function TagCloud() {
-  const allPosts = getAllSummaryPosts();
-  if (!allPosts || allPosts.length === 0) return null;
+let cachedTags: { topGenres: [string, number][]; topActresses: [string, number][] } | null = null;
 
-  // 集計
+function getTopTags() {
+  if (cachedTags) return cachedTags;
+  const allPosts = getAllSummaryPosts();
   const genreCount: Record<string, number> = {};
   const actressCount: Record<string, number> = {};
-
-  allPosts.forEach((p) => {
+  for (const p of allPosts) {
     (p.genres || []).forEach((g) => {
       genreCount[g] = (genreCount[g] || 0) + 1;
     });
     (p.actresses || []).forEach((a) => {
       actressCount[a] = (actressCount[a] || 0) + 1;
     });
-  });
+  }
+  cachedTags = {
+    topGenres: Object.entries(genreCount).sort((a, b) => b[1] - a[1]).slice(0, 15),
+    topActresses: Object.entries(actressCount).sort((a, b) => b[1] - a[1]).slice(0, 15),
+  };
+  return cachedTags;
+}
 
-  // 数が多い順にソートし、上位からランダムピックする（固定にならないようシャッフル）
-  const topGenres = Object.entries(genreCount)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 30)
-    .sort(() => 0.5 - Math.random())
-    .slice(0, 15);
-
-  const topActresses = Object.entries(actressCount)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 30)
-    .sort(() => 0.5 - Math.random())
-    .slice(0, 15);
+export default function TagCloud() {
+  const { topGenres, topActresses } = getTopTags();
+  if (topGenres.length === 0 && topActresses.length === 0) return null;
 
   return (
     <div className="w-full max-w-6xl mx-auto px-4 py-8 space-y-6">
@@ -38,7 +34,7 @@ export default function TagCloud() {
         <h3 className="text-xs font-bold text-slate-500 uppercase tracking-widest mb-4">
           🏷️ 人気のタグ・キーワード
         </h3>
-        
+
         <div className="space-y-4">
           <div>
             <h4 className="text-[10px] font-bold text-slate-400 mb-2">おすすめ女優</h4>

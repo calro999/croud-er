@@ -20,9 +20,9 @@ from reviews_feature_housekeeper import REVIEWS_HOUSEKEEPER
 from reviews_feature_private_sauna import REVIEWS_PRIVATE_SAUNA
 from features_def_v34 import FEATURE_ARTICLES
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
-LINK_AFFILIATE_ID = "onchan555-003"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 OUTPUT_DIR = "src/data/posts"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

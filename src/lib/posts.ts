@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { isFeaturePost, isValidAffiliateUrl, isVrPost, parsePriceInfo } from "./postUtils";
 
 export interface PostSummary {
   id: string;
@@ -11,27 +12,35 @@ export interface PostSummary {
   sample_images?: string[];
   sample_movie_url?: string;
   affiliate_url: string;
+  is_feature?: boolean;
+  is_vr?: boolean;
   genres: string[];
   actresses: string[];
   maker: string;
   directors?: string[];
+  volume?: string;
   price?: string;
+  price_min?: number | null;
+  list_price_min?: number | null;
+  is_sale?: boolean;
+  price_display?: string;
+  list_price_display?: string;
   date: string;
+  posted_at?: string;
+  release_date?: string;
   labels: string[];
 }
 
 export interface PostDetail extends PostSummary {
   sample_images?: string[];
   sample_movie_url?: string;
+  content?: string;
+  body?: string;
 }
 
-// プロセス内メモリキャッシュ
 let cachedSummaryPosts: PostSummary[] | null = null;
 const postDetailCache = new Map<string, PostDetail>();
 
-/**
- * 全記事のサマリー一覧を取得（インメモリキャッシュ付き）
- */
 export function getAllSummaryPosts(): PostSummary[] {
   if (cachedSummaryPosts) {
     return cachedSummaryPosts;
@@ -48,7 +57,6 @@ export function getAllSummaryPosts(): PostSummary[] {
     }
   }
 
-  // フォールバック: src/data/posts から一度だけ構築
   const postsDir = path.join(process.cwd(), "src", "data", "posts");
   if (!fs.existsSync(postsDir)) {
     cachedSummaryPosts = [];
@@ -66,9 +74,15 @@ export function getAllSummaryPosts(): PostSummary[] {
         const post = JSON.parse(fs.readFileSync(filePath, "utf-8")) as PostDetail;
         if (!post) continue;
         if (!post.id) {
-          post.id = file.replace(/\.json$/, '');
+          post.id = file.replace(/\.json$/, "");
         }
         if (post.date && new Date(post.date).getTime() > now) {
+          continue;
+        }
+
+        const feat = isFeaturePost(post);
+        const rawAff = (post.affiliate_url || (post as any).affiliateUrl || "").trim();
+        if (!feat && !isValidAffiliateUrl(rawAff)) {
           continue;
         }
 
@@ -78,19 +92,31 @@ export function getAllSummaryPosts(): PostSummary[] {
           if (post.review.length > 120) shortReview += "...";
         }
 
+        const pInfo = parsePriceInfo(post);
+
         posts.push({
           id: post.id,
           hinban: post.hinban || "",
           title: post.title || "",
           review: shortReview,
-          image: post.image || "",
-          affiliate_url: post.affiliate_url || "",
+          image: post.image || (post as any).imageUrl || "",
+          affiliate_url: feat ? "" : rawAff,
+          is_feature: feat,
+          is_vr: isVrPost(post),
           genres: post.genres || [],
-          actresses: post.actresses || [],
+          actresses: post.actresses || ((post as any).actress ? [(post as any).actress] : []),
           maker: post.maker || "",
           directors: post.directors || [],
-          price: post.price || "300~",
+          volume: post.volume || "",
+          price: post.price || "",
+          price_min: pInfo.priceMin,
+          list_price_min: pInfo.listPriceMin,
+          is_sale: pInfo.isSale,
+          price_display: pInfo.priceDisplay,
+          list_price_display: pInfo.listPriceDisplay,
           date: post.date || "",
+          posted_at: post.posted_at || (post.date ? post.date.split(" ")[0] : ""),
+          release_date: post.release_date || (post.date ? post.date.split(" ")[0] : ""),
           labels: post.labels || [],
         });
       } catch {
@@ -98,7 +124,7 @@ export function getAllSummaryPosts(): PostSummary[] {
       }
     }
 
-    posts.sort((a, b) => new Date(b.date || 0).getTime() - new Date(a.date || 0).getTime());
+    posts.sort((a, b) => new Date(b.posted_at || b.date || 0).getTime() - new Date(a.posted_at || a.date || 0).getTime());
     cachedSummaryPosts = posts;
     return cachedSummaryPosts;
   } catch (e) {
@@ -108,9 +134,6 @@ export function getAllSummaryPosts(): PostSummary[] {
   }
 }
 
-/**
- * 個別記事の詳細データを取得（キャッシュ付き）
- */
 export function getPostById(id: string): PostDetail | null {
   if (postDetailCache.has(id)) {
     return postDetailCache.get(id)!;
@@ -123,19 +146,35 @@ export function getPostById(id: string): PostDetail | null {
 
   try {
     const post = JSON.parse(fs.readFileSync(filePath, "utf-8")) as PostDetail;
+    if (!post.id) {
+      post.id = id;
+    }
     if (!post.affiliate_url && (post as any).affiliateUrl) {
       post.affiliate_url = (post as any).affiliateUrl;
     }
-    if (!post.affiliate_url || post.affiliate_url.trim() === "") {
+    const feat = isFeaturePost(post);
+    post.is_feature = feat;
+    post.is_vr = isVrPost(post);
+
+    if (!feat && !isValidAffiliateUrl(post.affiliate_url)) {
       const reviewText = post.review || (post as any).content || "";
       const matched = reviewText.match(/https:\/\/al\.fanza\.co\.jp\/[^\s"'<>]+/);
-      if (matched) {
+      if (matched && isValidAffiliateUrl(matched[0])) {
         post.affiliate_url = matched[0];
-      } else if (post.hinban || post.id) {
-        const cid = post.hinban || post.id;
-        post.affiliate_url = `https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2Fcontent%2F%3Fid%3D${cid}&af_id=onchan555-003&ch=api`;
+      } else {
+        post.affiliate_url = "";
       }
     }
+
+    const pInfo = parsePriceInfo(post);
+    post.price_min = pInfo.priceMin;
+    post.list_price_min = pInfo.listPriceMin;
+    post.is_sale = pInfo.isSale;
+    post.price_display = pInfo.priceDisplay;
+    post.list_price_display = pInfo.listPriceDisplay;
+    post.posted_at = post.posted_at || (post.date ? post.date.split(" ")[0] : "");
+    post.release_date = post.release_date || (post.date ? post.date.split(" ")[0] : "");
+
     postDetailCache.set(id, post);
     return post;
   } catch (e) {
@@ -144,10 +183,6 @@ export function getPostById(id: string): PostDetail | null {
   }
 }
 
-/**
- * 類似作品を取得（「この作品が好きなら次はこれ」）
- * 同一女優、同ジャンル、同監督、同メーカーの作品を関連度順にレコメンド
- */
 export function getSimilarPosts(currentPost: { id: string; actresses?: string[]; genres?: string[]; maker?: string; directors?: string[] }, limit = 4): { post: PostSummary; matchReason: string }[] {
   const allPosts = getAllSummaryPosts();
   const scored: { post: PostSummary; score: number; matchReason: string }[] = [];
@@ -157,11 +192,11 @@ export function getSimilarPosts(currentPost: { id: string; actresses?: string[];
 
   for (const post of allPosts) {
     if (post.id === currentPost.id) continue;
+    if (post.is_feature) continue;
 
     let score = 0;
-    let reasons: string[] = [];
+    const reasons: string[] = [];
 
-    // 1. 同一女優 (最優先)
     if (currentActresses.length > 0 && post.actresses) {
       const commonAct = currentActresses.filter(a => post.actresses.includes(a));
       if (commonAct.length > 0) {
@@ -170,7 +205,6 @@ export function getSimilarPosts(currentPost: { id: string; actresses?: string[];
       }
     }
 
-    // 2. 共通ジャンル数
     if (currentGenres.length > 0 && post.genres) {
       const commonGenres = currentGenres.filter(g => post.genres.includes(g));
       if (commonGenres.length > 0) {
@@ -181,7 +215,6 @@ export function getSimilarPosts(currentPost: { id: string; actresses?: string[];
       }
     }
 
-    // 3. 同一メーカー
     if (currentPost.maker && post.maker && currentPost.maker === post.maker) {
       score += 3;
       if (reasons.length === 0) {
@@ -202,7 +235,7 @@ export function getSimilarPosts(currentPost: { id: string; actresses?: string[];
 
   if (scored.length < limit) {
     for (const post of allPosts) {
-      if (post.id === currentPost.id || scored.some(s => s.post.id === post.id)) continue;
+      if (post.id === currentPost.id || post.is_feature || scored.some(s => s.post.id === post.id)) continue;
       scored.push({
         post,
         score: 1,
@@ -215,16 +248,10 @@ export function getSimilarPosts(currentPost: { id: string; actresses?: string[];
   return scored.slice(0, limit);
 }
 
-/**
- * 関連作品を取得（後方互換）
- */
 export function getRelatedPosts(currentPost: { id: string; actresses?: string[]; genres?: string[]; maker?: string }): PostSummary[] {
   return getSimilarPosts(currentPost, 3).map(s => s.post);
 }
 
-/**
- * 全記事のIDリストを取得（静的パス生成用）
- */
 export function getAllPostIds(): string[] {
   const posts = getAllSummaryPosts();
   return posts.map((p) => p.id);

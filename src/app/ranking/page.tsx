@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 import { getAllSummaryPosts, PostSummary } from "@/lib/posts";
+import { getCardCtaLabel, isFeaturePost, isValidAffiliateUrl, parsePriceInfo } from "@/lib/postUtils";
 
 type Post = PostSummary;
 
@@ -185,12 +186,14 @@ export default function RankingPage() {
                 </div>
                 <div className="flex-shrink-0 flex gap-2">
                   <Link href={`/posts/${post.id}`} className="text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 px-3 py-2 rounded-lg transition whitespace-nowrap">
-                    レビュー
+                    詳細
                   </Link>
-                  <a href={post.affiliate_url} target="_blank" rel="noopener noreferrer"
-                    className="text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 px-3 py-2 rounded-lg shadow transition whitespace-nowrap">
-                    視聴
-                  </a>
+                  {!isFeaturePost(post) && isValidAffiliateUrl(post.affiliate_url) && (
+                    <a href={post.affiliate_url} target="_blank" rel="sponsored noopener"
+                      className="text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 px-3 py-2 rounded-lg shadow transition whitespace-nowrap">
+                      {getCardCtaLabel(post)}
+                    </a>
+                  )}
                 </div>
               </article>
             ))}

@@ -20,9 +20,9 @@ from reviews_feature_net_cafe import REVIEWS_NET_CAFE
 from reviews_feature_black_tights import REVIEWS_BLACK_TIGHTS
 from features_def_v32 import FEATURE_ARTICLES
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
-LINK_AFFILIATE_ID = "onchan555-003"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 OUTPUT_DIR = "src/data/posts"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

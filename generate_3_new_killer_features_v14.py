@@ -19,9 +19,9 @@ from reviews_feature_onsen import REVIEWS_PART2
 from reviews_feature_childhood import REVIEWS_PART3
 from features_def_v14 import FEATURE_ARTICLES
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
-LINK_AFFILIATE_ID = "onchan555-003"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 OUTPUT_DIR = "src/data/posts"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

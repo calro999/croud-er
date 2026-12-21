@@ -176,5 +176,13 @@
       ],
       "date": "2023-05-05 10:00:50"
     }
-  ]
+  ],
+  "price": "",
+  "price_min": null,
+  "list_price_min": null,
+  "is_sale": false,
+  "price_display": "",
+  "list_price_display": "",
+  "release_date": "2026-09-16",
+  "posted_at": "2026-09-16"
 }

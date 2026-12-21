@@ -1,7 +1,8 @@
+import os
 import requests
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
 
 def search_popular(keyword, hits=15):
     url = "https://api.dmm.com/affiliate/v3/ItemList"

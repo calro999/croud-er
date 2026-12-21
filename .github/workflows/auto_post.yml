@@ -39,6 +39,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FANZA_API_ID: ${{ secrets.FANZA_API_ID }}
           FANZA_AFFILIATE_ID: ${{ secrets.FANZA_AFFILIATE_ID }}
+          FANZA_LINK_AFFILIATE_ID: "onchan555-003"
         run: python update_monthly_hub_posts.py
 
       - name: Run Video Crawler (Main)
@@ -47,6 +48,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FANZA_API_ID: ${{ secrets.FANZA_API_ID }}
           FANZA_AFFILIATE_ID: ${{ secrets.FANZA_AFFILIATE_ID }}
+          FANZA_LINK_AFFILIATE_ID: "onchan555-003"
         run: python generate_killer_posts.py
 
       - name: Run Video Crawler (Lesbian)
@@ -55,6 +57,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FANZA_API_ID: ${{ secrets.FANZA_API_ID }}
           FANZA_AFFILIATE_ID: ${{ secrets.FANZA_AFFILIATE_ID }}
+          FANZA_LINK_AFFILIATE_ID: "onchan555-003"
         run: python generate_lesbian_posts.py
 
       - name: Run Manga Generator
@@ -63,6 +66,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FANZA_API_ID: ${{ secrets.FANZA_API_ID }}
           FANZA_AFFILIATE_ID: ${{ secrets.FANZA_AFFILIATE_ID }}
+          FANZA_LINK_AFFILIATE_ID: "onchan555-003"
         run: python generate_manga_posts.py
 
       - name: Bundle Posts, Manga & Generate Sitemap

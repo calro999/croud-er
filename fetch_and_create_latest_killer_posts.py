@@ -5,9 +5,9 @@ import time
 import requests
 import hashlib
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
-LINK_AFFILIATE_ID = "onchan555-003"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 POSTS_DIR = "src/data/posts"
 CACHE_FILE = "posted_cache.txt"
 

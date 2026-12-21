@@ -6,6 +6,7 @@ import { getActressSlug, getActressNameBySlug, getGenreSlug } from "@/lib/slugs"
 import UnlimitedPromotionBox from "@/app/components/UnlimitedPromotionBox";
 import { getAllSummaryPosts, PostSummary } from "@/lib/posts";
 import { getActressWikiData, getSimilarActresses } from "@/lib/actress";
+import { getCardCtaLabel, getPurchaseCtaLabel, isFeaturePost, isValidAffiliateUrl, parsePriceInfo } from "@/lib/postUtils";
 
 type Post = PostSummary;
 
@@ -128,7 +129,7 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
         "name": `${actressName}の作品はどこで見られますか？お得に視聴する方法は？`,
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": `${actressName}の公式作品はFANZA（DMM）にて独占配信されています。ストリーミングレンタル（300円〜）や高画質HD/4Kダウンロード、見放題chなどでいつでもお得に視聴可能です。`
+          "text": `${actressName}の公式作品はFANZA（DMM）で配信されています。最新の配信価格や販売形式は各作品ページでご確認いただけます。`
         }
       },
       {
@@ -204,11 +205,11 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
               {/* クイックアクション */}
               <div className="pt-3 space-y-2">
                 <div className="flex flex-wrap gap-2.5">
-                  <a href={fanzaActressSearchUrl} target="_blank" rel="noopener noreferrer"
+                  <a href={fanzaActressSearchUrl} target="_blank" rel="sponsored noopener"
                     className="text-xs font-black text-white bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 px-5 py-3 rounded-xl shadow-md transition inline-flex items-center gap-1.5 transform hover:-translate-y-0.5">
                     <span>🔥</span> FANZA公式で全作品を見る（{wiki?.works_count || actressPosts.length}件）
                   </a>
-                  <a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fmonthly%2Fpremium%2F&af_id=onchan555-003" target="_blank" rel="noopener noreferrer"
+                  <a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fmonthly%2Fpremium%2F&af_id=onchan555-003" target="_blank" rel="sponsored noopener"
                     className="text-xs font-bold text-amber-300 hover:text-amber-200 bg-slate-800 hover:bg-slate-700 border border-amber-400/40 hover:border-amber-400 px-4 py-3 rounded-xl shadow transition inline-flex items-center gap-1.5">
                     <span>👑</span> 見放題chで作品を探す
                   </a>
@@ -327,7 +328,7 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
               <p className="text-[11px] text-rose-100 leading-relaxed">
                 日常のタブーを破る生々しい演技と、恥じらいながら快楽に堕ちる表情に溺れたい方へ。
               </p>
-              <a href={fanzaActressSearchUrl} target="_blank" rel="noopener noreferrer" className="block text-center text-xs font-bold bg-white text-rose-600 py-2 rounded-xl hover:bg-rose-50 transition mt-2">
+              <a href={fanzaActressSearchUrl} target="_blank" rel="sponsored noopener" className="block text-center text-xs font-bold bg-white text-rose-600 py-2 rounded-xl hover:bg-rose-50 transition mt-2">
                 FANZAでシチュ検索
               </a>
             </div>
@@ -338,7 +339,7 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
               <p className="text-[11px] text-rose-100 leading-relaxed">
                 複数の名シーンを一挙に楽しめ、1本で何日も抜ける大ボリュームの総集編。
               </p>
-              <a href={fanzaActressSearchUrl} target="_blank" rel="noopener noreferrer" className="block text-center text-xs font-bold bg-white text-rose-600 py-2 rounded-xl hover:bg-rose-50 transition mt-2">
+              <a href={fanzaActressSearchUrl} target="_blank" rel="sponsored noopener" className="block text-center text-xs font-bold bg-white text-rose-600 py-2 rounded-xl hover:bg-rose-50 transition mt-2">
                 お得なベスト盤を見る
               </a>
             </div>
@@ -461,14 +462,25 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
                         </span>
                         <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                           {post.sample_images.slice(0, 6).map((img, i) => (
-                            <a key={i} href={post.affiliate_url} target="_blank" rel="noopener noreferrer" className="block aspect-video relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900 hover:border-amber-400 transition transform hover:scale-105">
-                              <img
-                                src={img}
-                                alt={`${actressName} ${post.title} サンプル名場面ショット ${i + 1}`}
-                                className="w-full h-full object-cover opacity-90 hover:opacity-100 transition"
-                                loading="lazy"
-                              />
-                            </a>
+                            isValidAffiliateUrl(post.affiliate_url) ? (
+                              <a key={i} href={post.affiliate_url} target="_blank" rel="sponsored noopener" className="block aspect-video relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900 hover:border-amber-400 transition">
+                                <img
+                                  src={img}
+                                  alt={`${actressName} ${post.title} サンプル名場面ショット ${i + 1}`}
+                                  className="w-full h-full object-cover opacity-90 hover:opacity-100 transition"
+                                  loading="lazy"
+                                />
+                              </a>
+                            ) : (
+                              <Link key={i} href={`/posts/${post.id}`} className="block aspect-video relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+                                <img
+                                  src={img}
+                                  alt={`${actressName} ${post.title} サンプル名場面ショット ${i + 1}`}
+                                  className="w-full h-full object-cover"
+                                  loading="lazy"
+                                />
+                              </Link>
+                            )
                           ))}
                         </div>
                       </div>
@@ -484,17 +496,21 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
                             </span>
                           ))}
                         </div>
-                        <div className="text-xs font-bold text-amber-400">
-                          配信価格: <span className="text-sm font-black text-white">300円〜</span>（ストリーミング）
-                        </div>
+                        {parsePriceInfo(post).priceDisplay && (
+                          <div className="text-xs font-bold text-amber-400">
+                            販売価格: <span className="text-sm font-black text-white">{parsePriceInfo(post).priceDisplay}</span>
+                          </div>
+                        )}
                       </div>
                       <div className="flex flex-col sm:flex-row gap-3 pt-2">
                         <Link href={`/posts/${post.id}`} className="flex-1 text-center text-xs md:text-sm font-bold text-slate-200 bg-slate-900 border border-slate-700 hover:bg-slate-800 py-3.5 rounded-xl transition">
                           詳細レビューを読む
                         </Link>
-                        <a href={post.affiliate_url} target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-xs md:text-sm font-bold text-white bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 hover:from-rose-400 hover:to-rose-500 py-3.5 rounded-xl shadow-lg transition">
-                          🔥 FANZAで今すぐ視聴する
-                        </a>
+                        {!isFeaturePost(post) && isValidAffiliateUrl(post.affiliate_url) && (
+                          <a href={post.affiliate_url} target="_blank" rel="sponsored noopener" className="flex-1 text-center text-xs md:text-sm font-bold text-white bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 hover:from-rose-400 hover:to-rose-500 py-3.5 rounded-xl shadow-lg transition">
+                            🛒 {getPurchaseCtaLabel(post)}
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -595,12 +611,16 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
                         {w.directors && w.directors.length > 0 ? w.directors.join('、 ') : '-'}
                       </td>
                       <td className="py-3 px-3 font-medium text-slate-700">{w.maker || '-'}</td>
-                      <td className="py-3 px-3 font-bold text-rose-600">{w.price || '300~'}円</td>
+                      <td className="py-3 px-3 font-bold text-rose-600">{w.price ? `${w.price}円` : '公式で確認'}</td>
                       <td className="py-3 px-3 text-center">
-                        <a href={w.affiliate_url} target="_blank" rel="noopener noreferrer"
-                          className="inline-block text-[10px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-md transition">
-                          公式で見る
-                        </a>
+                        {isValidAffiliateUrl(w.affiliate_url) ? (
+                          <a href={w.affiliate_url} target="_blank" rel="sponsored noopener"
+                            className="inline-block text-[10px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-md transition">
+                            公式で見る
+                          </a>
+                        ) : (
+                          <span className="text-[10px] text-slate-400">-</span>
+                        )}
                       </td>
                     </tr>
                   ))}
@@ -639,7 +659,9 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
                   </div>
                   <div className="flex gap-2">
                     <Link href={`/posts/${post.id}`} className="flex-1 text-center text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 py-2 rounded-lg transition">レビューを読む</Link>
-                    <a href={post.affiliate_url} target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 py-2 rounded-lg shadow transition">視聴する</a>
+                    {!isFeaturePost(post) && isValidAffiliateUrl(post.affiliate_url) && (
+                      <a href={post.affiliate_url} target="_blank" rel="sponsored noopener" className="flex-1 text-center text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 hover:from-rose-400 hover:to-rose-500 py-2 rounded-lg shadow transition">{getCardCtaLabel(post)}</a>
+                    )}
                   </div>
                 </div>
               </article>
@@ -658,9 +680,9 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
               </p>
             </div>
             <div className="pt-4 space-y-1.5">
-              <p className="text-sm font-bold text-slate-700">Q. {actressName}の作品を最も安く見る方法は？</p>
+              <p className="text-sm font-bold text-slate-700">Q. {actressName}の作品はどこで購入・視聴できますか？</p>
               <p className="text-xs text-slate-500 leading-relaxed">
-                A. FANZAのストリーミングレンタルなら1本300円〜で視聴可能です。また、定期的に開催される割引セールやFANZA見放題chを活用するとさらにお得に楽しめます。
+                A. FANZA（DMM）公式ページでストリーミング再生やダウンロード購入が可能です。販売価格やセールの有無は作品ごとに異なるため、各作品ページでご確認ください。
               </p>
             </div>
           </div>
@@ -672,7 +694,7 @@ export default async function ActressPage({ params }: { params: Promise<{ name: 
         {/* フッターCTA */}
         <section className="text-center py-6">
           <a href={fanzaActressSearchUrl}
-            target="_blank" rel="noopener noreferrer"
+            target="_blank" rel="sponsored noopener"
             className="inline-block px-8 py-4 text-base font-extrabold text-white bg-gradient-to-r from-rose-500 via-rose-600 to-pink-600 hover:from-rose-400 hover:to-rose-500 rounded-xl shadow-md transition duration-200">
             ✨ {actressName} の全作品をFANZAで見る
           </a>

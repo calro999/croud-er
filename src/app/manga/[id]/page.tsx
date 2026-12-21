@@ -74,40 +74,6 @@ export default async function MangaDetailPage({ params }: { params: Promise<{ id
     "url": `https://haitoku.pages.dev/manga/${id}`,
   };
 
-  const reviewSchema = {
-    "@context": "https://schema.org",
-    "@type": "Review",
-    "itemReviewed": {
-      "@type": "Book",
-      "name": post.title,
-      "image": post.image,
-      "description": cleanReviewText.slice(0, 150) + "...",
-      "author": post.author.map(a => ({ "@type": "Person", "name": a })),
-      "publisher": {
-        "@type": "Organization",
-        "name": post.publisher || "FANZA Comic"
-      }
-    },
-    "author": {
-      "@type": "Organization",
-      "name": "背徳の深夜書斎",
-      "url": "https://haitoku.pages.dev"
-    },
-    "reviewRating": {
-      "@type": "Rating",
-      "ratingValue": "4.8",
-      "bestRating": "5",
-      "worstRating": "1"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "背徳の深夜書斎",
-      "url": "https://haitoku.pages.dev"
-    },
-    "datePublished": post.date ? post.date.split(" ")[0] : new Date().toISOString().split("T")[0],
-    "reviewBody": cleanReviewText
-  };
-
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -159,7 +125,6 @@ export default async function MangaDetailPage({ params }: { params: Promise<{ id
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
@@ -216,16 +181,16 @@ export default async function MangaDetailPage({ params }: { params: Promise<{ id
 
               <div className="pt-2 space-y-2">
                 <div className="flex flex-wrap gap-3">
+                  <a href={post.affiliate_url} target="_blank" rel="sponsored noopener"
+                    className="inline-flex items-center gap-1.5 px-6 py-3 text-sm font-black text-white bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+                    <span>🛒</span><span>FANZAで価格を確認して購入する</span>
+                  </a>
                   {post.tachiyomi_url && (
-                    <a href={post.tachiyomi_url} target="_blank" rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-6 py-3 text-sm font-black text-white bg-gradient-to-r from-purple-500 via-purple-600 to-pink-500 hover:from-purple-400 hover:to-pink-400 rounded-xl shadow-lg shadow-purple-600/30 transition transform hover:-translate-y-0.5">
-                      <span>📖</span><span>今すぐ無料で試し読み（FANZA公式）</span>
+                    <a href={post.tachiyomi_url} target="_blank" rel="sponsored noopener"
+                      className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-bold text-purple-200 hover:text-white bg-white/10 hover:bg-white/20 border border-purple-400/30 rounded-xl transition">
+                      <span>📖</span><span>試し読み（サンプル）</span>
                     </a>
                   )}
-                  <a href={post.affiliate_url} target="_blank" rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-6 py-3 text-sm font-black text-amber-950 bg-gradient-to-r from-amber-400 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 rounded-xl shadow transition transform hover:-translate-y-0.5">
-                    <span>🛒</span><span>本編を購入・今すぐ読む（最安）</span>
-                  </a>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-300 pt-1">
                   <span className="text-emerald-400 font-bold">🔒 明細はDMM表記（作品名なし）</span>
@@ -333,8 +298,8 @@ export default async function MangaDetailPage({ params }: { params: Promise<{ id
                       <Link href={`/manga/${relManga.id}`} className="flex-1 text-center text-[11px] font-bold text-purple-700 bg-white border border-purple-200 hover:bg-purple-50 py-1.5 rounded-lg transition">
                         レビュー
                       </Link>
-                      <a href={relManga.tachiyomi_url || relManga.affiliate_url} target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-[11px] font-bold text-white bg-gradient-to-r from-purple-500 to-rose-500 hover:from-purple-400 hover:to-rose-400 py-1.5 rounded-lg shadow transition">
-                        試し読み
+                      <a href={relManga.affiliate_url} target="_blank" rel="sponsored noopener" className="flex-1 text-center text-[11px] font-bold text-white bg-gradient-to-r from-purple-500 to-rose-500 hover:from-purple-400 hover:to-rose-400 py-1.5 rounded-lg shadow transition">
+                        購入・詳細
                       </a>
                     </div>
                   </div>
@@ -344,34 +309,31 @@ export default async function MangaDetailPage({ params }: { params: Promise<{ id
           </section>
         )}
 
-        {/* FANZA見放題ch 特設キラー誘導ボックス */}
-        <UnlimitedPromotionBox />
-
-        {/* CTAボタン（成約率最大化・安心バッジ付き） */}
+        {/* CTAボタン */}
         <section className="text-center py-8 space-y-4 bg-gradient-to-r from-purple-50 via-pink-50 to-purple-50 border border-purple-200/80 rounded-3xl p-6 shadow-sm">
           <div className="space-y-1">
             <span className="text-[10px] font-black text-purple-700 bg-purple-100/90 px-3 py-1 rounded-full uppercase tracking-wider">
               OFFICIAL MANGA & DOUJIN
             </span>
             <h3 className="text-base md:text-xl font-black text-slate-900 pt-1">
-              『{post.title}』をFANZA公式で今すぐ楽しむ
+              『{post.title}』をFANZAで購入する
             </h3>
             <p className="text-xs text-slate-600">
-              高画質ビューアでスマホ・タブレット・PCから即閲覧可能！
+              スマホ・タブレット・PCのブラウザから購入後すぐ閲覧できます。
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+          <div className="flex flex-col items-center justify-center gap-3 pt-1">
+            <a href={post.affiliate_url} target="_blank" rel="sponsored noopener"
+              className="w-full sm:w-auto px-8 py-4 text-sm md:text-base font-black text-white bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
+              🛒 FANZAで価格を確認して購入する ›
+            </a>
             {post.tachiyomi_url && (
-              <a href={post.tachiyomi_url} target="_blank" rel="noopener noreferrer"
-                className="w-full sm:w-auto px-8 py-4 text-sm md:text-base font-black text-white bg-gradient-to-r from-purple-600 via-purple-500 to-pink-600 hover:from-purple-500 hover:to-pink-500 rounded-xl shadow-lg shadow-purple-600/30 transition transform hover:-translate-y-0.5">
-                📖 無料で試し読みする（FANZA公式）
+              <a href={post.tachiyomi_url} target="_blank" rel="sponsored noopener"
+                className="text-xs text-slate-500 hover:text-purple-600 underline underline-offset-4 transition">
+                購入前にFANZA公式で試し読みする
               </a>
             )}
-            <a href={post.affiliate_url} target="_blank" rel="noopener noreferrer"
-              className="w-full sm:w-auto px-8 py-4 text-sm md:text-base font-black text-amber-950 bg-gradient-to-r from-amber-400 via-amber-300 to-yellow-400 hover:from-amber-300 hover:to-yellow-300 rounded-xl shadow-lg transition transform hover:-translate-y-0.5">
-              🛒 本編を購入して最後まで読む
-            </a>
           </div>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-500 border-t border-purple-200/50">

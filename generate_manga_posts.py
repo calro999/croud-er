@@ -64,9 +64,9 @@ import requests
 SITE = "blogger-er"
 CACHE_FILE = "manga_cache.txt"
 POSTS_DIR = "src/data/manga"
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
-LINK_AFFILIATE_ID = "onchan555-003"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 TARGET_POST_COUNT = 5
 
 # blogger-er: レズ・百合・NTR・人妻系漫画
@@ -227,6 +227,64 @@ def generate_manga_article(item):
     }
     return generate_deep_custom_review(item_adapter)
 
+
+def is_valid_affiliate_url(url):
+    if not url or not isinstance(url, str):
+        return False
+    s = url.strip()
+    if not s or s in ("#", "/"):
+        return False
+    if not s.startswith(("http://", "https://")):
+        return False
+    if re.match(r"^https?://(?:www\.|al\.)?(?:dmm|fanza)\.co\.jp/?$", s, re.I):
+        return False
+    if re.search(r"af_id=(?:&|$)", s):
+        return False
+    return True
+
+def extract_price_fields(item):
+    prices = item.get("prices") or {}
+    raw_price = str(prices.get("price") or "").strip()
+    raw_list = str(prices.get("list_price") or "").strip()
+    deliveries = (prices.get("deliveries") or {}).get("delivery") or []
+    if isinstance(deliveries, dict):
+        deliveries = [deliveries]
+
+    def _to_int(v):
+        if v is None:
+            return None
+        m = re.search(r"(\d+)", str(v).replace(",", ""))
+        return int(m.group(1)) if m else None
+
+    sale_nums = [n for n in (_to_int(d.get("price")) for d in deliveries) if n and n > 0]
+    list_nums = [n for n in (_to_int(d.get("list_price")) for d in deliveries) if n and n > 0]
+    p_min = min(sale_nums) if sale_nums else _to_int(raw_price)
+    lp_min = min(list_nums) if list_nums else _to_int(raw_list)
+    if not p_min or p_min <= 0:
+        return {
+            "price": "",
+            "price_min": None,
+            "list_price_min": None,
+            "is_sale": False,
+            "price_display": "",
+            "list_price_display": "",
+        }
+    has_tilde = ("~" in raw_price) or (len(set(sale_nums)) > 1)
+    is_sale = bool(lp_min and lp_min > p_min)
+    price_display = f"{p_min:,}円{'〜' if has_tilde else ''}"
+    list_price_display = ""
+    if is_sale:
+        has_list_tilde = ("~" in raw_list) or (len(set(list_nums)) > 1)
+        list_price_display = f"{lp_min:,}円{'〜' if has_list_tilde else ''}"
+    return {
+        "price": raw_price,
+        "price_min": p_min,
+        "list_price_min": lp_min if lp_min else p_min,
+        "is_sale": is_sale,
+        "price_display": price_display,
+        "list_price_display": list_price_display,
+    }
+
 def main():
     print(f"--- Manga Generator ({SITE}) | Target: {TARGET_POST_COUNT} ---")
     posted_cache, existing_titles = load_posted_cache()
@@ -243,6 +301,9 @@ def main():
         affiliate_url = item.get("affiliateURL", "")
         if "af_id=" in affiliate_url:
             affiliate_url = re.sub(r"af_id=[^&]+", f"af_id={LINK_AFFILIATE_ID}", affiliate_url)
+        if not is_valid_affiliate_url(affiliate_url):
+            print(f"Skipping invalid affiliate_url: {cid}")
+            continue
 
         imgs = item.get("imageURL", {})
         image_url = imgs.get("large") or imgs.get("list") or ""
@@ -265,7 +326,10 @@ def main():
             "genres": [g.get("name", "") for g in item.get("iteminfo", {}).get("genre", [])],
             "author": [a.get("name", "") for a in item.get("iteminfo", {}).get("author", [])],
             "publisher": (item.get("iteminfo", {}).get("label", [{}]) or [{}])[0].get("name", ""),
+            **extract_price_fields(item),
             "date": item.get("date", time.strftime("%Y-%m-%d %H:%M:%S")),
+            "release_date": str(item.get("date") or "").split(" ")[0],
+            "posted_at": time.strftime("%Y-%m-%d"),
             "labels": ["漫画", "アダルト漫画", "2026年最新", "おすすめ"]
         }
 

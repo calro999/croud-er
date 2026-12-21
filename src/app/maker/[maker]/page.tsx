@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { censorText } from "@/lib/censor";
 import { getAllSummaryPosts, PostSummary } from "@/lib/posts";
+import { getCardCtaLabel, isFeaturePost, isValidAffiliateUrl } from "@/lib/postUtils";
 
 type Post = PostSummary;
 
@@ -159,8 +160,10 @@ export default async function MakerPage({ params }: { params: Promise<{ maker: s
                     </div>
                   </div>
                   <div className="flex gap-2">
-                    <Link href={`/posts/${post.id}`} className="flex-1 text-center text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 py-2 rounded-lg transition">レビューを読む</Link>
-                    <a href={post.affiliate_url} target="_blank" rel="noopener noreferrer" className="flex-1 text-center text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 py-2 rounded-lg shadow transition">視聴する</a>
+                    <Link href={`/posts/${post.id}`} className="flex-1 text-center text-xs font-bold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 py-2 rounded-lg transition">詳細を見る</Link>
+                    {!isFeaturePost(post) && isValidAffiliateUrl(post.affiliate_url) && (
+                      <a href={post.affiliate_url} target="_blank" rel="sponsored noopener" className="flex-1 text-center text-xs font-bold text-white bg-gradient-to-r from-rose-500 to-rose-600 py-2 rounded-lg shadow transition">{getCardCtaLabel(post)}</a>
+                    )}
                   </div>
                 </div>
               </article>

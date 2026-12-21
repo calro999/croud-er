@@ -14,7 +14,7 @@ import hashlib
 import random
 
 POSTS_DIR = "src/data/posts"
-LINK_AFFILIATE_ID = "onchan555-003"
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 
 TEMPLATE_PATTERNS = [
     '序盤では、二人の距離が徐々に縮まり',

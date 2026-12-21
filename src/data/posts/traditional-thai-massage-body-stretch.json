@@ -162,5 +162,13 @@
       ],
       "date": "2008-10-19 10:00:39"
     }
-  ]
+  ],
+  "price": "",
+  "price_min": null,
+  "list_price_min": null,
+  "is_sale": false,
+  "price_display": "",
+  "list_price_display": "",
+  "release_date": "2026-09-17",
+  "posted_at": "2026-09-17"
 }

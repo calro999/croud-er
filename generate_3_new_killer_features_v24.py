@@ -20,9 +20,9 @@ from reviews_feature_college_student import REVIEWS_COLLEGE_STUDENT
 from reviews_feature_busty_dynamite import REVIEWS_BUSTY_DYNAMITE
 from features_def_v24 import FEATURE_ARTICLES
 
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
-LINK_AFFILIATE_ID = "onchan555-003"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 OUTPUT_DIR = "src/data/posts"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)

@@ -13,7 +13,7 @@ import hashlib
 import random
 
 POSTS_DIR = "src/data/posts"
-LINK_AFFILIATE_ID = "onchan555-003"
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 
 def get_clean_affiliate_url(aff_url, cid):
     if not aff_url:

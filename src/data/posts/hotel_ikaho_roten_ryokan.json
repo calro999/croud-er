@@ -2,7 +2,7 @@
   "id": "hotel_ikaho_roten_ryokan",
   "title": "【伊香保温泉】石段街の風情と黄金の湯！大人の密会・温泉お泊まりデートに最適な名旅館",
   "hinban": "RAKUTEN-TRAVEL-HOTEL_IKAHO_ROTEN_RYOKAN",
-  "price": "宿泊プラン一覧参照",
+  "price": "",
   "actress": "温泉・ホテル特集",
   "director": "楽天トラベル連動",
   "affiliate_url": "https://travel.rakuten.co.jp/",
@@ -22,5 +22,12 @@
   ],
   "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=800",
   "maker": "楽天トラベル連動",
-  "date": "2026-08-20 12:00:00"
+  "date": "2026-08-20 12:00:00",
+  "price_min": null,
+  "list_price_min": null,
+  "is_sale": false,
+  "price_display": "",
+  "list_price_display": "",
+  "release_date": "2026-08-20",
+  "posted_at": "2026-08-18"
 }

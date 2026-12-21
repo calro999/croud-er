@@ -131,21 +131,21 @@ export default function RootLayout({
           </div>
         </header>
 
-        {/* メインコンテンツ */}
-        <div className="flex-grow w-full relative flex justify-center items-start">
-          {/* 左サイド追従バナー (幅1720px以上の超ワイド画面のみ安全に表示して被りを完全防止) */}
-          <aside className="hidden 2xl:flex flex-col fixed left-4 top-24 w-[270px] z-30 space-y-6 items-center">
+        {/* メインコンテンツ（サイドバナーは十分な横幅がある画面のみflexで横並び配置し重なりを完全防止） */}
+        <div className="flex-grow w-full flex justify-center items-start gap-6 px-4">
+          {/* 左サイド追従バナー */}
+          <aside className="hidden min-[1760px]:flex flex-col shrink-0 w-[270px] sticky top-24 py-8 space-y-6 items-center">
             <AmateurBanner affiliateId="onchan555-003" bannerId="1082_300_250" />
             <AmateurBanner affiliateId="onchan555-003" bannerId="377_300_250" />
             <AmateurBanner affiliateId="onchan555-003" bannerId="1980_300_250" />
           </aside>
 
-          <main className="flex-grow max-w-6xl w-full mx-auto px-4 py-8 md:py-12">
+          <main className="flex-grow min-w-0 max-w-6xl w-full mx-auto py-8 md:py-12">
             {children}
           </main>
 
-          {/* 右サイド追従バナー (幅1720px以上の超ワイド画面のみ安全に表示して被りを完全防止) */}
-          <aside className="hidden 2xl:flex flex-col fixed right-4 top-24 w-[270px] z-30 space-y-6 items-center">
+          {/* 右サイド追従バナー */}
+          <aside className="hidden min-[1760px]:flex flex-col shrink-0 w-[270px] sticky top-24 py-8 space-y-6 items-center">
             <AmateurBanner affiliateId="onchan555-003" bannerId="75_300_250" />
             <AmateurBanner affiliateId="onchan555-003" bannerId="68_300_250" />
             <AmateurBanner affiliateId="onchan555-003" bannerId="1506_300_250" />

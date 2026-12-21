@@ -155,9 +155,9 @@ export default async function AuthorDetailPage({ params }: { params: Promise<{ n
                       className="flex-1 text-center text-[10px] font-black text-purple-700 bg-purple-50 hover:bg-purple-100 border border-purple-200 py-1.5 rounded-lg transition">
                       レビュー
                     </Link>
-                    <a href={post.tachiyomi_url || post.affiliate_url} target="_blank" rel="noopener noreferrer"
+                    <a href={post.affiliate_url} target="_blank" rel="sponsored noopener"
                       className="flex-1 text-center text-[10px] font-bold text-white bg-gradient-to-r from-purple-500 to-rose-500 hover:from-purple-400 hover:to-rose-400 py-1.5 rounded-lg shadow transition">
-                      試し読み
+                      購入・詳細
                     </a>
                   </div>
                 </div>
@@ -172,7 +172,7 @@ export default async function AuthorDetailPage({ params }: { params: Promise<{ n
         {/* CTA */}
         <section className="text-center py-6">
           <a href={`https://al.fanza.co.jp/?lurl=https%3A%2F%2Fbook.dmm.co.jp%2Fsearch%2F-%2F%3Fsearchstr%3D${encodeURIComponent(authorName)}&af_id=onchan555-003`}
-            target="_blank" rel="noopener noreferrer"
+            target="_blank" rel="sponsored noopener"
             className="inline-block px-8 py-4 text-base font-extrabold text-white bg-gradient-to-r from-purple-500 via-purple-600 to-rose-500 rounded-xl shadow-md hover:opacity-90 transition">
             📚 {authorName} 先生の作品をFANZAで全件検索
           </a>

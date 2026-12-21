@@ -9,9 +9,9 @@ from update_all_manga_articles import generate_deep_custom_review
 SITE = "blogger-er"
 CACHE_FILE = "manga_cache.txt"
 POSTS_DIR = "src/data/manga"
-API_ID = "4Lx0ftRf17Uuad6Ud7Gb"
-API_AFFILIATE_ID = "onchan555-999"
-LINK_AFFILIATE_ID = "onchan555-003"
+API_ID = os.environ.get("FANZA_API_ID", "")
+API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID", "")
+LINK_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 TARGET_NEW_POSTS = 10  # 超慎重・安心ペース（10作品ずつ）で追加
 
 # レズ・百合・NTR・人妻・美少女・背徳など、当サイトに最も適した多様な検索キーワード

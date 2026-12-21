@@ -12,7 +12,7 @@ from datetime import datetime
 # ==============================================================================
 API_ID = os.environ.get("FANZA_API_ID") or "4Lx0ftRf17Uuad6Ud7Gb"
 API_AFFILIATE_ID = os.environ.get("FANZA_AFFILIATE_ID") or "onchan555-999"
-SITE_AFFILIATE_ID = "onchan555-003"
+SITE_AFFILIATE_ID = os.environ.get("FANZA_LINK_AFFILIATE_ID") or os.environ.get("FANZA_AFFILIATE_ID", "")
 POSTS_DIR = os.path.join("src", "data", "posts")
 CACHE_FILE = "posted_hub_cids.txt"
 
@@ -283,7 +283,7 @@ def build_hub_card_html(item, idx, category_label, service):
             <span>📸</span><span>公式高画質サンプル場面カット</span>
           </p>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {''.join([f'<a href="{clean_aff_url}" target="_blank" rel="noopener noreferrer sponsored" class="block aspect-video overflow-hidden rounded-lg border border-slate-700 bg-slate-800 hover:border-rose-500 transition"><img src="{s}" alt="{html.escape(title)} サンプル" class="w-full h-full object-cover hover:scale-105 transition duration-300" loading="lazy" /></a>' for s in samples_slice])}
+            {''.join([f'<a href="{clean_aff_url}" target="_blank" rel="sponsored noopener" class="block aspect-video overflow-hidden rounded-lg border border-slate-700 bg-slate-800 hover:border-rose-500 transition"><img src="{s}" alt="{html.escape(title)} サンプル" class="w-full h-full object-cover hover:scale-105 transition duration-300" loading="lazy" /></a>' for s in samples_slice])}
           </div>
         </div>
         """
@@ -309,7 +309,7 @@ def build_hub_card_html(item, idx, category_label, service):
       <div class="space-y-1.5">
         <p class="text-xs font-bold text-rose-400 tracking-wide">{html.escape(catch_copy)}</p>
         <h3 class="text-base sm:text-lg font-black text-white hover:text-rose-400 transition leading-snug">
-          <a href="{clean_aff_url}" target="_blank" rel="noopener noreferrer sponsored">
+          <a href="{clean_aff_url}" target="_blank" rel="sponsored noopener">
             {html.escape(title)}
           </a>
         </h3>
@@ -321,7 +321,7 @@ def build_hub_card_html(item, idx, category_label, service):
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
         <div class="md:col-span-5 relative group overflow-hidden rounded-xl border border-slate-800 bg-black flex items-center justify-center">
-          <a href="{clean_aff_url}" target="_blank" rel="noopener noreferrer sponsored" class="block w-full">
+          <a href="{clean_aff_url}" target="_blank" rel="sponsored noopener" class="block w-full">
             <img src="{img_large}" alt="{html.escape(title)} 公式画像" class="w-full h-auto max-h-[360px] object-contain group-hover:scale-105 transition duration-300" loading="lazy" />
             <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition duration-200 flex items-center justify-center">
               <span class="text-xs font-black text-white bg-rose-600 px-4 py-2 rounded-xl shadow-lg flex items-center gap-1">
@@ -340,7 +340,7 @@ def build_hub_card_html(item, idx, category_label, service):
           </div>
 
           <div class="flex flex-col sm:flex-row items-center gap-3 pt-1">
-            <a href="{clean_aff_url}" target="_blank" rel="noopener noreferrer sponsored" class="w-full sm:flex-1 py-3 px-5 text-center bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-rose-600/30 transition flex items-center justify-center gap-2">
+            <a href="{clean_aff_url}" target="_blank" rel="sponsored noopener" class="w-full sm:flex-1 py-3 px-5 text-center bg-gradient-to-r from-rose-600 via-rose-500 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg shadow-rose-600/30 transition flex items-center justify-center gap-2">
               <span>🔥</span>
               <span>{cta_btn_text}</span>
               <span class="text-xs opacity-80">›</span>
@@ -512,10 +512,10 @@ def update_hub(category_key, category_title, service, floor, keyword=None):
       FANZA公式では15万本以上が見放題になる「見放題chプレミアム」や、期間限定の半額セール・独占配信タイトルを常時配信しています。
     </p>
     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-      <a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2F&af_id={SITE_AFFILIATE_ID}&ch=api" target="_blank" rel="noopener noreferrer sponsored" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition">
+      <a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fvideo.dmm.co.jp%2Fav%2F&af_id={SITE_AFFILIATE_ID}&ch=api" target="_blank" rel="sponsored noopener" class="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white font-black text-xs sm:text-sm rounded-xl shadow-lg transition">
         👉 FANZA公式 総合TOPへ
       </a>
-      <a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fmonthly%2Fpremium%2F&af_id={SITE_AFFILIATE_ID}" target="_blank" rel="noopener noreferrer sponsored" class="w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-amber-300 font-black text-xs sm:text-sm rounded-xl shadow transition">
+      <a href="https://al.fanza.co.jp/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fmonthly%2Fpremium%2F&af_id={SITE_AFFILIATE_ID}" target="_blank" rel="sponsored noopener" class="w-full sm:w-auto px-8 py-3.5 bg-slate-800 hover:bg-slate-700 border border-amber-400/50 text-amber-300 font-black text-xs sm:text-sm rounded-xl shadow transition">
         👑 15万本見放題chをチェック
       </a>
     </div>
@@ -529,7 +529,7 @@ def update_hub(category_key, category_title, service, floor, keyword=None):
             "title": full_title,
             "date": now.strftime("%Y-%m-%d %H:%M:%S"),
             "hinban": f"{category_key.upper()}-{year_str}-{month_str}",
-            "price": "300~",
+            "price": "",
             "maker": f"FANZA{category_title}",
             "actresses": all_actresses[:15],
             "genres": ["ハイビジョン", "独占配信", "最新作", "まとめ", "ランキング"],
