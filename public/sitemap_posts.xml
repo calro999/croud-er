@@ -400,19 +400,19 @@
     <loc>https://haitoku.pages.dev/posts/1dandya00053a</loc>
     <lastmod>2026-11-22T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/1dandya00053b</loc>
     <lastmod>2026-11-22T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/1dandya00053c</loc>
     <lastmod>2026-11-22T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/1dldss00241</loc>
@@ -2818,13 +2818,13 @@
     <loc>https://haitoku.pages.dev/posts/55t3800072</loc>
     <lastmod>2026-09-23T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/55t3800079</loc>
     <lastmod>2026-11-22T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/55tmavr00080</loc>
@@ -15136,7 +15136,7 @@
     <loc>https://haitoku.pages.dev/posts/h_113tameg00001</loc>
     <lastmod>2026-06-25T00:00:26.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/h_113tameg00003</loc>
@@ -23188,7 +23188,7 @@
     <loc>https://haitoku.pages.dev/posts/pxvr00487</loc>
     <lastmod>2026-09-23T00:10:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/pxvr00540</loc>
@@ -26782,7 +26782,7 @@
     <loc>https://haitoku.pages.dev/posts/vrkm01907</loc>
     <lastmod>2026-09-23T00:00:00.000Z</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://haitoku.pages.dev/posts/vrkm01908</loc>
